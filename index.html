@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mongol Empire Interactive Map</title>
+
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #0f0f0f, #1a1a2e);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 30px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px #ff4c4c;
+        }
+
+        #map {
+            width: 75%;
+            max-width: 900px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(255, 76, 76, 0.5);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .btn {
+            background: #1b1b1b;
+            border: 2px solid #ff4c4c;
+            padding: 12px 28px;
+            margin: 10px;
+            border-radius: 12px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #ff4c4c;
+            color: #fff;
+            box-shadow: 0 0 15px #ff4c4c;
+            transform: scale(1.1);
+        }
+
+        #text {
+            font-size: 20px;
+            margin-top: 25px;
+            min-height: 140px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: opacity 0.6s ease;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Expansion of the Mongol Empire</h1>
+
+<img id="map" src="https://image1.slideserve.com/2343170/mongolian-conquests-first-period-1206-n.jpg" alt="Map 1206">
+<br><br>
+
+<button class="btn" onclick="showYear(1206)">1206</button>
+<button class="btn" onclick="showYear(1209)">1209</button>
+<button class="btn" onclick="showYear(1215)">1215</button>
+<button class="btn" onclick="showYear(1219)">1219</button>
+<button class="btn" onclick="showYear(1227)">1227</button>
+<button class="btn" onclick="showYear(1241)">1241</button>
+<button class="btn" onclick="showYear(1258)">1258</button>
+<button class="btn" onclick="showYear(1279)">1279</button>
+<button class="btn" onclick="showYear(1294)">1294</button>
+
+<div id="text">
+1206 — Temujin unifies the Mongol tribes and is proclaimed Genghis Khan. He establishes a strong centralized authority, reorganizes the military, and lays the foundation for future expansions across Asia.
+</div>
+
+<script>
+function showYear(year) {
+    const map = document.getElementById("map");
+    const text = document.getElementById("text");
+
+    // Fade out animation
+    map.style.opacity = "0";
+    map.style.transform = "scale(0.95)";
+    text.style.opacity = "0";
+
+    setTimeout(() => {
+        const data = {
+            1206: [
+                "https://image1.slideserve.com/2343170/mongolian-conquests-first-period-1206-n.jpg",
+                "1206 — Temujin unifies the Mongol tribes and is proclaimed Genghis Khan. He establishes a strong centralized authority, reorganizes the military, and lays the foundation for future expansions across Asia."
+            ],
+            1209: [
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Mongol_1209.png/960px-Mongol_1209.png?20191211230831",
+                "1209 — Mongols defeat the Tangut Xi Xia kingdom, securing control over key territories in northwestern China and strengthening their influence along trade routes."
+            ],
+            1215: [
+                "https://pressbooks.pub/app/uploads/sites/16474/2024/08/The-Four-Khanates-of-the-Mongol-Empire.jpg",
+                "1215 — Mongols capture Zhongdu (modern Beijing), demonstrating their growing military power and strategic prowess in Northern China. This marks the beginning of increased Mongol influence in the region."
+            ],
+            1219: [
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/MongolMap.jpg/330px-MongolMap.jpg",
+                "1219 — Mongols invade the Khwarezmian Empire in Persia, employing highly effective military tactics and establishing one of the earliest large-scale campaigns connecting East and West."
+            ],
+            1227: [
+                "https://www.shutterstock.com/image-vector/mongol-empire-map-genghis-khans-600w-257184634.jpg",
+                "1227 — Death of Genghis Khan. The empire continues to expand under the leadership of his sons, who carry out campaigns across Central Asia and Eastern Europe, consolidating Mongol dominance."
+            ],
+            1241: [
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/1236-1242_Mongol_invasions_of_Europe.jpg/330px-1236-1242_Mongol_invasions_of_Europe.jpg",
+                "1241 — Mongols defeat European armies at Legnica and Mohi, showing their formidable military capabilities. These invasions leave a lasting impact on European defense strategies and political landscapes."
+            ],
+            1258: [
+                "https://todayinhistory.blog/wp-content/uploads/2021/02/the-mongol-empire-during-the-reign-of-mocc88ngke-khan-r-1251-59.jpg?w=700",
+                "1258 — Mongols capture Baghdad, effectively ending the Abbasid Caliphate. This campaign demonstrates the empire's capacity to project power across vast distances and significantly influences Islamic civilization."
+            ],
+            1279: [
+                "https://preview.redd.it/mongol-empire-at-its-greatest-extent-1279-v0-dbxqd4zolbb91.jpg?auto=webp&s=7a61dc39b431b8ced7e998cac589b147b1ec7089",
+                "1279 — Mongols conquer all of China, establishing the Yuan Dynasty under Kublai Khan. This unification fosters trade, cultural exchange, and integration of Mongol governance with Chinese administration."
+            ],
+            1294: [
+                "https://preview.redd.it/vit0nzy0uf4z.jpg?auto=webp&s=179730b479a4358b8e48178570d01dff11240dd6",
+                "1294 — Death of Kublai Khan. The Mongol Empire reaches its largest cultural and territorial influence, connecting Asia and Europe through trade, communication, and the movement of ideas."
+            ]
+        };
+
+        if (data[year]) {
+            map.src = data[year][0];
+            text.innerHTML = data[year][1];
+        }
+
+        // Fade in animation
+        map.style.opacity = "1";
+        map.style.transform = "scale(1)";
+        text.style.opacity = "1";
+    }, 400);
+}
+</script>
+
+</body>
+</html>
